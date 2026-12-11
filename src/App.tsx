@@ -96,7 +96,7 @@ function ProjectDetails({
           const reveal = gsap.from(lines, {
             opacity: 0,
             y: 18,
-            stagger: 0.09,
+            stagger: 0.048,
             duration: 0.4,
             ease: "power2.out",
             immediateRender: true,
@@ -143,7 +143,7 @@ function ProjectDetails({
           className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-black/40 px-4 text-sm font-semibold transition-colors hover:border-[#ff864b] hover:text-[#ff864b]"
           onClick={closeDetails}
         >
-          <span aria-hidden="true">←</span> Back to projects
+          <span aria-hidden="true" className="mb-[3px]">←</span> Back to projects
         </button>
 
         <div className="mt-8 grid items-start gap-8 sm:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
