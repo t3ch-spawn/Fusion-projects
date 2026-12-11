@@ -9,6 +9,7 @@ gsap.registerPlugin(SplitText);
 function reverseAndClose(
   animation: gsap.core.Timeline | null,
   onClose: () => void,
+  reverseSpeed = 1.4,
 ) {
   if (!animation || animation.progress() === 0) {
     onClose();
@@ -18,7 +19,7 @@ function reverseAndClose(
   if (!animation.reversed()) {
     animation
       .eventCallback("onReverseComplete", onClose)
-      .timeScale(1.4)
+      .timeScale(reverseSpeed)
       .reverse();
   }
 }
@@ -117,7 +118,7 @@ function ProjectDetails({
   }, []);
 
   function closeDetails() {
-    reverseAndClose(transition.current, onClose);
+    reverseAndClose(transition.current, onClose, 1.6);
   }
 
   return (
@@ -287,7 +288,8 @@ function App() {
             My <span className="text-[#ff864b]">Fusion 360</span> Projects
           </h1>
           <p className="mt-5 max-w-xl text-base/7 text-stone-300 sm:text-lg/8">
-            A selection of projects I designed in Autodesk Fusion 360.
+            I’m Boluwatife Olusanya, and I designed the projects featured below
+            in Autodesk Fusion 360.
             Screenshots from the Fusion workspace show how the designs came
             together, and photos of 3D-printed parts show how some turned out.
           </p>
